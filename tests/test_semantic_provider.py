@@ -59,6 +59,9 @@ def test_qwen_vision_request_disables_thinking_and_matches_exact_tag(tmp_path):
     payload = json.loads(opened.call_args.args[0].data)
     assert payload["model"] == "qwen3.5:9b"
     assert payload["think"] is False
+    # Same context as mq-mcp review and learn: the first caller after a cold
+    # load sets it for all of them.
+    assert payload["options"]["num_ctx"] == 16384
     response.__enter__.return_value.read.return_value = b'{"models":[{"name":"qwen3.5:4b"}]}'
     with patch.object(ollama_vision.urllib.request, "urlopen", return_value=response):
         assert ollama_vision.is_available("qwen3.5:9b") is False

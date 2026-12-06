@@ -72,7 +72,7 @@ def describe(
         "images": [b64],
         "stream": False,
         "think": False,
-        "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": 700, "seed": 42},
+        "options": {"temperature": 0.1, "num_ctx": 16384, "num_predict": 700, "seed": 42},
     }).encode("utf-8")
 
     req = urllib.request.Request(
