@@ -21,7 +21,8 @@
       "mcp": "from mcp.server.fastmcp import FastMCP"
     },
     "produces": [
-      "mq-mcp.tool-surface.v1"
+      "mq-mcp.tool-surface.v1",
+      "perception.v1"
     ]
   },
   "next_focus": "perception.v1 evidence consumed by mq-mcp Perception Review v2",
