@@ -154,16 +154,19 @@ Scope:
 
 Follow-up, owned elsewhere:
 
-- [ ] Add an mq-agent perception workflow/command
-  (**Owner: mq-agent.** `mq-agent review` offers `file`, `diff` and `repo`;
-  there is no perception command. Not a blocker for this producer contract.)
+- [x] Add an mq-agent perception workflow/command
+  (**Owner: mq-agent.**) `mq-agent review perception <image>` is implemented.
+  It produces `perception.v1` through the image CLI, then requests mq-mcp review.
+  Evidence: [command implementation](https://github.com/MCamner/mq-agent/blob/2c31a7b/mq_agent/main.py#L1386) and
+  [mq-agent changelog](https://github.com/MCamner/mq-agent/blob/2c31a7b/CHANGELOG.md) (Perception Review and v1.41.0).
+  This remains outside this producer contract's ownership.
 
 Not in this release, and deliberately:
 
 - No new analysis. Normalization renames, joins and restates what the pipelines
   already produce; nothing is measured or inferred during it.
-- `mq-agent review perception <image>` is mq-agent's work, not this repo's.
-  Until it exists the chain is mq-image-analyze → artifact → mq-mcp gate.
+- `mq-agent review perception <image>` is delivered by mq-agent, not this repo.
+  The producer boundary remains mq-image-analyze → artifact → mq-mcp gate.
 
 Scope status:
 
