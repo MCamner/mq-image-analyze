@@ -26,5 +26,5 @@
     ]
   },
   "next_focus": "perception.v1 evidence consumed by mq-mcp Perception Review v2",
-  "release_mode": "direct"
+  "release_mode": "pull_request"
 }
