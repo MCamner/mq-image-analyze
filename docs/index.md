@@ -7,7 +7,7 @@ title: mq-image-analyze
 
 Visual reasoning infrastructure for image analysis.
 
-**v1.9.0** — Object detection · Palette extraction · Composition analysis · Content flags · Semantic captions · UI analysis · Image comparison · Architecture observation · OCR · Perception records · Screenshot regression · MCP tools
+**v1.10.0** — Object detection · Palette extraction · Composition analysis · Content flags · Semantic captions · UI analysis · Image comparison · Architecture observation · OCR · Perception records · Screenshot regression · MCP tools
 
 ![mq-image-analyze terminal report](screenshots/analysis-report.svg)
 
