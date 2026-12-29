@@ -1,19 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.10.0 — 2026-12-30
 
-### Fixed
-
-- `.mq/repo-contract.json` declares `release_mode: pull_request`. `main` requires
-  passing checks, for admins too, so the direct push that `direct` allowed would
-  be rejected after the release commit and tag already existed locally.
-- HTTP discovery now includes `input_schema` alongside `inputSchema`, so
-  mq-agent retains the tool's parameter schema. An opt-in cross-repo test
-  exercises the real agent bridge, image pipelines, and mq-mcp Release Gate
-  validator without model or cloud calls.
+Before upgrading: run `ollama pull qwen3.5:9b`. Without that model, local
+analysis returns no semantic caption.
 
 ### Added
 
+- Every `perception.v1` record carries `evidence_id`, a SHA-256 of its own
+  content, so a consumer can check a record without the source image. mq-mcp's
+  perception review requires the field and rejects records from 1.9.0. The
+  schema is published as `schemas/perception.v1.schema.json` (#39).
 - `contracts/tool_surface.v1.json` publishes every registered MCP tool with its
   ADR-003 class and the parameters it accepts, in mq-mcp's
   `mq-mcp.tool-surface.v1` format (`producer: mq-image-analyze`). mq-agent's
@@ -21,15 +18,46 @@
   `observe_architecture` calls against it without a running server; until now
   both were `SKIPPED`. `scripts/export_tool_surface.py` generates it from the
   in-process FastMCP registry, and `tests/test_tool_surface.py` fails when the
-  committed file is stale. Declared in `.mq/repo-contract.json`.
+  committed file is stale. Declared in `.mq/repo-contract.json` (#40).
+- The caption prompt asks for the kind of image first (photograph, screenshot,
+  diagram and so on) and, for photographs, for camera angle, focus, light and
+  shooting style (#58).
 
 ### Changed
 
+- `local-fast` and `local-deep` both default to `qwen3.5:9b`. They used
+  `bakllava` and `llama3.2-vision`. The two modes now do the same thing, and
+  both names are kept for compatibility. `--vision-model` still selects another
+  model. A caption cut off by the token limit is dropped instead of returned
+  incomplete (#44).
+- Local captions ask Ollama for a context of 16384 tokens, the same as mq-mcp
+  (#61).
+- `nudenet` is a required dependency. It was optional, and content flags were
+  unavailable without it (#50).
+- The web UI is redesigned around the image: composition grid and detection
+  boxes are drawn on it, and server errors show their reason (#56).
 - Tool classes live in one table, `TOOL_CLASSES` in `mq_image_analyze/mcp/server.py`.
   `GET /tools` and the published surface both read it, so they cannot
   disagree. A registered tool without a class fails the export. Five tools remain class A; `analyze_image`, `reverse_prompt` and
   `compare_images` are class B by operator decision. Cloud verification remains
   explicitly opt-in.
+
+### Fixed
+
+- The same image always gives the same palette and the same UI contrast ratio.
+  Both used unseeded random sampling and could change between runs (#52).
+- An image that cannot be decoded gives a clear error. Before, the detector
+  could fail with an `IndexError`. The web UI answers 422 for such an upload,
+  also when HEIF support is missing (#43).
+- `mq-image mcp --transport` with an unknown value gives a usage error instead of
+  a traceback (#49).
+- HTTP discovery now includes `input_schema` alongside `inputSchema`, so
+  mq-agent retains the tool's parameter schema. An opt-in cross-repo test
+  exercises the real agent bridge, image pipelines, and mq-mcp Release Gate
+  validator without model or cloud calls (#54).
+- `.mq/repo-contract.json` declares `release_mode: pull_request`. `main` requires
+  passing checks, for admins too, so the direct push that `direct` allowed would
+  be rejected after the release commit and tag already existed locally (#64).
 
 ## 1.9.0 — 2026-10-03
 

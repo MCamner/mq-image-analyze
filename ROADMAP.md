@@ -21,6 +21,28 @@
 | v1.7.0 | Safer agent and cloud use, CI-ready comparison | Done |
 | v1.8.0 | Screenshot regression for the Release Gate | Done |
 | v1.9.0 | What changed, not only where | Done |
+| v1.10.0 | Verifiable evidence and one local vision model | Done |
+
+---
+
+## v1.10.0 — Verifiable evidence and one local vision model — Done
+
+Goal:
+
+Let consumers check perception evidence and tool calls without the source image
+or a running server, and give the same answer for the same image.
+
+- [x] `evidence_id` on every `perception.v1` record, with a published schema
+- [x] MCP tool surface published as `mq-mcp.tool-surface.v1`
+- [x] `qwen3.5:9b` as the default for both local vision modes
+- [x] Repeatable palette and UI contrast values
+- [x] Web UI built around the image
+- [x] Clear errors for unreadable images
+
+Not in this release:
+
+- A separate, deeper model for `local-deep`. It selects the same model as
+  `local-fast`.
 
 ---
 
