@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- `.mq/repo-contract.json` declares `release_mode: pull_request`. `main` requires
+  passing checks, for admins too, so the direct push that `direct` allowed would
+  be rejected after the release commit and tag already existed locally.
 - HTTP discovery now includes `input_schema` alongside `inputSchema`, so
   mq-agent retains the tool's parameter schema. An opt-in cross-repo test
   exercises the real agent bridge, image pipelines, and mq-mcp Release Gate
